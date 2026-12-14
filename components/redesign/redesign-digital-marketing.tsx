@@ -61,7 +61,7 @@ function MarketingCard({
         e.preventDefault();
         return false;
       }}
-      className="group rounded-xl border border-zinc-800/90 bg-[#101014] overflow-hidden flex flex-col justify-between hover:border-red-500/40 hover:shadow-[0_10px_30px_rgba(225,29,72,0.14)] transition-all duration-300 select-none"
+      className="group rounded-xl border border-zinc-800/90 bg-[#111114] overflow-hidden flex flex-col justify-between hover:border-red-500/40 transition-colors duration-200 select-none"
     >
       {/* TOP DASHBOARD PREVIEW / HERO */}
       <div
@@ -127,10 +127,10 @@ function MarketingCard({
                       e.stopPropagation();
                       setActiveDashboardIndex(dIdx);
                     }}
-                    className={`text-[8px] font-mono px-2 py-0.5 rounded-full transition-all backdrop-blur-md border cursor-pointer ${
+                    className={`text-xs font-mono px-2.5 py-0.5 rounded-full transition-colors backdrop-blur-md border cursor-pointer ${
                       activeDashboardIndex === dIdx
-                        ? "bg-red-600 text-white border-red-500 font-bold shadow-sm"
-                        : "bg-black/75 text-zinc-300 border-white/10 hover:text-white hover:bg-black/90"
+                        ? "bg-red-600 text-white border-red-500 font-bold"
+                        : "bg-black/80 text-zinc-200 border-white/10 hover:text-white hover:bg-black/95"
                     }`}
                   >
                     {dash.label}
@@ -140,13 +140,13 @@ function MarketingCard({
             )}
           </>
         ) : (
-          <div className="w-full h-full bg-gradient-to-br from-[#1a080c] via-zinc-950 to-black flex items-center justify-center p-4 text-center">
-            <div className="space-y-1">
-              <BsGraphUpArrow className="text-2xl text-red-500/40 mx-auto mb-1" />
-              <p className="text-xs font-bold text-zinc-300">
+          <div className="w-full h-full bg-zinc-950 flex items-center justify-center p-4 text-center">
+            <div className="space-y-1.5">
+              <BsGraphUpArrow className="text-2xl text-red-500/60 mx-auto mb-1" />
+              <p className="text-sm font-bold text-zinc-200">
                 Performance Marketing
               </p>
-              <p className="text-[9px] text-zinc-500 font-mono">
+              <p className="text-xs text-zinc-400 font-mono">
                 Meta • Google • Funnels
               </p>
             </div>
@@ -155,7 +155,7 @@ function MarketingCard({
 
         {/* SUBTITLE OVERLAY PILL */}
         <div className="relative z-10 p-2.5 mt-auto flex items-center justify-between pointer-events-none">
-          <span className="text-[8px] font-mono uppercase tracking-wider font-bold text-red-400 bg-black/85 border border-red-500/30 px-2 py-0.5 rounded-full backdrop-blur-md truncate max-w-full">
+          <span className="text-xs font-mono font-semibold text-red-400 bg-black/85 border border-zinc-800 px-2.5 py-0.5 rounded-full backdrop-blur-md truncate max-w-full">
             {item.subtitle}
           </span>
         </div>
@@ -170,11 +170,11 @@ function MarketingCard({
           </h3>
 
           {"channels" in item && item.channels && (
-            <div className="flex flex-wrap gap-1 mt-1.5 mb-2.5">
+            <div className="flex flex-wrap gap-1.5 mt-2 mb-3">
               {item.channels.map((ch, cIdx) => (
                 <span
                   key={cIdx}
-                  className="text-[8px] font-mono font-medium px-1.5 py-0.5 rounded bg-zinc-900/90 text-zinc-300 border border-zinc-800"
+                  className="text-xs font-mono font-medium px-2 py-0.5 rounded bg-zinc-900 text-zinc-300 border border-zinc-800"
                 >
                   {ch}
                 </span>
@@ -183,13 +183,13 @@ function MarketingCard({
           )}
 
           {/* BULLET METRICS */}
-          <ul className="mt-2 space-y-1.5">
+          <ul className="mt-2 space-y-2">
             {item.points.map((point, i) => (
               <li
                 key={i}
-                className="text-[11px] text-zinc-300 flex items-start gap-1.5 leading-relaxed"
+                className="text-xs text-zinc-300 flex items-start gap-2 leading-relaxed"
               >
-                <span className="text-red-500 font-bold leading-none mt-1 shrink-0">
+                <span className="text-red-500 font-bold leading-5 shrink-0">
                   +
                 </span>
                 <span>{point}</span>
@@ -200,7 +200,7 @@ function MarketingCard({
 
         {/* LINKS / CREATIVE PILLS */}
         {item.posts.length > 0 && (
-          <div className="mt-4 pt-2.5 border-t border-zinc-900 flex flex-wrap gap-1.5">
+          <div className="mt-4 pt-3 border-t border-zinc-800/80 flex flex-wrap gap-1.5">
             {item.posts.slice(0, 3).map((post, i) => {
               const isInstagram = post.includes("instagram.com");
               const isLinkedin = post.includes("linkedin.com");
@@ -211,21 +211,21 @@ function MarketingCard({
                   href={post}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-zinc-800 bg-zinc-950 text-[9px] font-mono text-zinc-400 hover:text-white hover:border-red-500/40 hover:bg-red-950/20 transition-colors"
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-zinc-800 bg-zinc-950 text-xs font-mono text-zinc-300 hover:text-white hover:border-red-500/40 hover:bg-zinc-900 transition-colors"
                 >
                   {isInstagram ? (
                     <>
-                      <BsInstagram className="text-pink-500 text-[10px]" />
+                      <BsInstagram className="text-pink-500 text-xs" />
                       <span>Creative {i + 1} ↗</span>
                     </>
                   ) : isLinkedin ? (
                     <>
-                      <BsLinkedin className="text-blue-500 text-[10px]" />
+                      <BsLinkedin className="text-blue-500 text-xs" />
                       <span>Campaign ↗</span>
                     </>
                   ) : (
                     <>
-                      <BsGlobe className="text-cyan-400 text-[10px]" />
+                      <BsGlobe className="text-cyan-400 text-xs" />
                       <span>Live Site ↗</span>
                     </>
                   )}
@@ -405,8 +405,9 @@ export default function RedesignDigitalMarketing({
   return (
     <section
       id="digital-marketing"
-      className="w-full px-[4%] sm:px-[5%] py-8 border-t border-zinc-900 relative"
+      className="w-full py-12 lg:py-16 border-b border-zinc-900 relative"
     >
+      <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8">
       {/* SECTION HEADER */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 gap-2">
         <div>
@@ -649,6 +650,7 @@ export default function RedesignDigitalMarketing({
           </div>
         )}
       </AnimatePresence>
+      </div>
     </section>
   );
 }

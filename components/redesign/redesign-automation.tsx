@@ -116,8 +116,9 @@ export default function RedesignAutomation({
   return (
     <section
       id="automation"
-      className="w-full px-[4%] sm:px-[5%] py-12 lg:py-16 border-t border-zinc-900 relative"
+      className="w-full py-12 lg:py-16 border-b border-zinc-900 relative"
     >
+      <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8">
       {/* SECTION HEADER */}
       <div className="text-center max-w-3xl mx-auto mb-8 lg:mb-12">
         <span className="text-xs uppercase tracking-widest text-red-500 font-bold">
@@ -128,18 +129,15 @@ export default function RedesignAutomation({
         >
           AI Automation Ecosystem
         </h2>
-        <p className="text-xs sm:text-sm text-zinc-400 mt-2 max-w-xl mx-auto leading-relaxed">
+        <p className="text-sm text-zinc-300 mt-2 max-w-xl mx-auto leading-relaxed">
           Connected autonomous workflows, customer triage agents, and messaging pipelines orchestrated through a central AI engine.
         </p>
       </div>
 
-      {/* PROPORTIONAL, COMPACT 2-COLUMN GRID (MAX-W-6XL FOR BALANCED DESKTOP VIEW) */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center max-w-6xl mx-auto">
+      {/* PROPORTIONAL 2-COLUMN GRID */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         {/* LEFT COLUMN: BALANCED INTERACTIVE TOPOLOGY MATRIX */}
         <div className="lg:col-span-6 flex flex-col items-center justify-center relative">
-          {/* Subtle ambient radial red glow */}
-          <div className="absolute w-[360px] lg:w-[440px] h-[360px] lg:h-[440px] bg-red-600/10 blur-[110px] rounded-full pointer-events-none -z-10" />
-
           {/* TOPOLOGY BOX (CLEAN, PROPER PROPORTIONS: ~450px ON DESKTOP) */}
           <div className="relative w-full max-w-[320px] sm:max-w-[380px] md:max-w-[420px] lg:max-w-[460px] aspect-square mx-auto flex items-center justify-center select-none">
             {/* SVG CONNECTION MATRIX */}
@@ -283,12 +281,12 @@ export default function RedesignAutomation({
                     absolute
                     ${s.pos}
                     -translate-x-1/2 -translate-y-1/2
-                    w-18 h-18 sm:w-20 sm:h-20 lg:w-24 lg:h-24
+                    w-16 h-16 sm:w-20 sm:h-20 lg:w-24 lg:h-24
                     rounded-2xl
                     ${
                       isSelected
-                        ? "bg-red-950/95 border-red-500 text-white shadow-[0_0_30px_rgba(239,35,60,0.6)] scale-110 z-30 ring-2 ring-red-500/50"
-                        : "bg-[#101014] border-zinc-800 text-zinc-400 hover:border-red-500/50 hover:text-white z-10"
+                        ? "bg-zinc-900 border-red-500 text-white scale-105 z-30 ring-1 ring-red-500/40"
+                        : "bg-[#111114] border-zinc-800 text-zinc-400 hover:border-red-500/50 hover:text-white z-10"
                     }
                     border
                     backdrop-blur-xl
@@ -310,7 +308,7 @@ export default function RedesignAutomation({
                     {s.icon}
                   </div>
                   <span
-                    className={`text-[9px] sm:text-[10px] lg:text-xs font-mono font-bold tracking-tight mt-1 text-center px-1 leading-tight ${
+                    className={`text-xs font-mono font-bold tracking-tight mt-1 text-center px-1 leading-tight ${
                       isSelected ? "text-white" : "text-zinc-300"
                     }`}
                   >
@@ -356,16 +354,16 @@ export default function RedesignAutomation({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.2 }}
-              className="rounded-2xl border border-red-500/30 bg-gradient-to-br from-[#1c080d] via-[#101014] to-black p-6 sm:p-7 lg:p-8 shadow-[0_15px_45px_rgba(185,28,28,0.2)] flex flex-col justify-between min-h-[380px] lg:min-h-[440px]"
+              className="rounded-2xl border border-zinc-800 bg-[#111114] p-6 sm:p-7 lg:p-8 shadow-xl flex flex-col justify-between min-h-[380px] lg:min-h-[440px]"
             >
               {/* TOP HEADER */}
               <div>
                 <div className="flex items-center justify-between pb-3.5 border-b border-zinc-800">
-                  <span className="text-[10px] sm:text-xs font-mono font-bold text-red-400 bg-red-950/80 border border-red-500/30 px-3 py-0.5 rounded-full uppercase">
+                  <span className="text-xs font-mono font-bold text-red-400 bg-zinc-900 border border-zinc-800 px-3 py-0.5 rounded-full uppercase">
                     {`NODE #0${selected.id} • ${selected.role}`}
                   </span>
-                  <span className="flex items-center gap-1.5 text-[10px] sm:text-xs text-emerald-400 font-mono font-bold">
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span className="flex items-center gap-1.5 text-xs text-emerald-400 font-mono font-bold">
+                    <span className="w-2 h-2 rounded-full bg-emerald-400" />
                     ACTIVE NODE
                   </span>
                 </div>
@@ -380,28 +378,28 @@ export default function RedesignAutomation({
                       <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-tight">
                         {selected.title}
                       </h3>
-                      <p className="text-[11px] sm:text-xs font-mono text-red-400/90 font-semibold mt-0.5">
+                      <p className="text-xs font-mono text-red-400 font-semibold mt-0.5">
                         {selected.metrics}
                       </p>
                     </div>
                   </div>
 
-                  <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed pt-1">
+                  <p className="text-sm text-zinc-300 leading-relaxed pt-1">
                     {selected.description}
                   </p>
 
                   {/* INTEGRATION STACK PILLS */}
                   <div className="pt-2">
-                    <p className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-zinc-500 mb-2">
-                      Key Integrations & Architecture:
+                    <p className="text-xs font-mono uppercase tracking-wider text-zinc-400 mb-2">
+                      Key Integrations &amp; Architecture:
                     </p>
                     <div className="flex flex-wrap gap-2">
                       {selected.tech.map((t, i) => (
                         <span
                           key={i}
-                          className="text-[10px] sm:text-xs font-mono px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-300 flex items-center gap-1.5"
+                          className="text-xs font-mono px-2.5 py-1 rounded-md bg-zinc-900 border border-zinc-800 text-zinc-200 flex items-center gap-1.5"
                         >
-                          <BsCheckCircleFill className="text-red-500 text-[9px]" />
+                          <BsCheckCircleFill className="text-red-500 text-xs" />
                           {t}
                         </span>
                       ))}
@@ -412,12 +410,12 @@ export default function RedesignAutomation({
 
               {/* FOOTER & DIRECT ACTION */}
               <div className="pt-4 border-t border-zinc-800/80 flex items-center justify-between gap-3">
-                <span className="text-[10px] sm:text-xs text-zinc-500 font-mono">
-                  STATUS: LIVE & PRODUCTION READY
+                <span className="text-xs text-zinc-400 font-mono">
+                  STATUS: LIVE &amp; PRODUCTION READY
                 </span>
                 <Link
                   href="#contact"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-600 border border-red-500 text-xs font-mono font-bold text-white hover:bg-red-500 hover:shadow-[0_0_15px_rgba(239,35,60,0.5)] transition-all group shadow-sm"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-red-600 border border-red-500 text-xs font-mono font-bold text-white hover:bg-red-500 transition-colors group"
                 >
                   <span>Request Custom Bot</span>
                   <BsArrowRight className="group-hover:translate-x-1 transition-transform" />
@@ -426,6 +424,7 @@ export default function RedesignAutomation({
             </motion.div>
           </AnimatePresence>
         </div>
+      </div>
       </div>
     </section>
   );

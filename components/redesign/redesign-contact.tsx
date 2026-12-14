@@ -15,8 +15,8 @@ export default function RedesignContact({
   const [isPending, setIsPending] = useState(false);
 
   return (
-    <footer id="contact" className="w-full px-[4%] sm:px-[5%] pt-10 pb-12 border-t border-zinc-900 relative">
-      <div className="max-w-6xl mx-auto">
+    <footer id="contact" className="w-full py-12 lg:py-16 relative">
+      <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start mb-10">
           {/* LEFT COLUMN: HEADLINE, DESCRIPTION & DIRECT EMAIL */}
           <div className="lg:col-span-5 space-y-6">
@@ -32,7 +32,7 @@ export default function RedesignContact({
                 </span>
               </div>
               
-              <p className="text-xs sm:text-sm text-zinc-400 leading-relaxed pt-1">
+              <p className="text-sm text-zinc-300 leading-relaxed pt-1">
                 Have a project in mind, need custom AI automation workflows, or want to scale
                 your business with high-converting performance ads? Send a direct message or email directly below.
               </p>
@@ -48,7 +48,7 @@ export default function RedesignContact({
                   <FiMail />
                 </div>
                 <div className="truncate">
-                  <p className="text-[10px] uppercase font-mono text-zinc-500 tracking-wider">
+                  <p className="text-xs uppercase font-mono text-zinc-400 tracking-wider">
                     Direct Email
                   </p>
                   <p className="text-sm font-semibold text-zinc-200 group-hover:text-white truncate">
@@ -78,7 +78,7 @@ export default function RedesignContact({
               className="space-y-4 rounded-2xl border border-zinc-800 bg-[#101014] p-6 sm:p-8 shadow-xl"
             >
               <div>
-                <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-400 mb-2">
+                <label className="block text-xs font-mono font-bold uppercase tracking-wider text-zinc-300 mb-2">
                   Your Email Address
                 </label>
                 <input
@@ -87,12 +87,12 @@ export default function RedesignContact({
                   required
                   maxLength={500}
                   placeholder="name@company.com"
-                  className="w-full px-4 py-3 rounded-lg border border-zinc-800 bg-zinc-950 text-white text-xs sm:text-sm placeholder-zinc-600 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all"
+                  className="w-full px-4 py-3 rounded-lg border border-zinc-800 bg-zinc-950 text-white text-sm placeholder-zinc-500 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-zinc-400 mb-2">
+                <label className="block text-xs font-mono font-bold uppercase tracking-wider text-zinc-300 mb-2">
                   Message or Project Scope
                 </label>
                 <textarea
@@ -101,14 +101,14 @@ export default function RedesignContact({
                   maxLength={5000}
                   rows={5}
                   placeholder="Tell me about your project, timeline, or objectives..."
-                  className="w-full px-4 py-3 rounded-lg border border-zinc-800 bg-zinc-950 text-white text-xs sm:text-sm placeholder-zinc-600 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all resize-none"
+                  className="w-full px-4 py-3 rounded-lg border border-zinc-800 bg-zinc-950 text-white text-sm placeholder-zinc-500 focus:outline-none focus:border-red-500 focus:ring-1 focus:ring-red-500 transition-all resize-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isPending}
-                className="group w-full py-3.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold text-xs uppercase tracking-widest flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(225,29,72,0.3)] hover:shadow-[0_0_30px_rgba(225,29,72,0.5)] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
+                className="group w-full py-3.5 rounded-lg bg-red-600 hover:bg-red-500 text-white font-bold text-xs uppercase tracking-widest flex items-center justify-center gap-2 transition-colors duration-200 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
               >
                 {isPending ? (
                   <div className="h-4 w-4 animate-spin rounded-full border-b-2 border-white" />
@@ -124,9 +124,16 @@ export default function RedesignContact({
         </div>
 
         {/* BOTTOM COPYRIGHT STRIP */}
-        <div className="pt-6 border-t border-zinc-900 text-xs text-zinc-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <div className="pt-6 border-t border-zinc-900 text-xs text-zinc-400 flex flex-col sm:flex-row items-center justify-between gap-2">
           <span>&copy; {new Date().getFullYear()} Shantanu Kamble. All rights reserved.</span>
-          <span className="text-red-500 font-mono text-[11px]">CRAFTED WITH PRECISION</span>
+          <a
+            href="/Shantanu%20Kamble%20Resume_2026-2025.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-zinc-400 hover:text-white font-mono text-xs transition-colors"
+          >
+            Resume (PDF) ↗
+          </a>
         </div>
       </div>
     </footer>

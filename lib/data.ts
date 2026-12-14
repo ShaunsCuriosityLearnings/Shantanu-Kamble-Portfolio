@@ -19,6 +19,8 @@ import sellphonecashImg from "@/public/sellphonecashcom.png";
 import sellyourphone24Img from "@/public/sellyourphone24.png";
 import tibroImg from "@/public/tibro.png";
 import ipvsImg from "@/public/ipvs.png";
+import celloplastImg from "@/public/Celloplast.png";
+import mobilexphoneImg from "@/public/Mobilexphone.png";
 
 export const links = [
   { name: "Home", hash: "#home" },
@@ -81,7 +83,41 @@ export const experiencesData = [
   },
 ] as const;
 
-export const projectsData = [
+import type { StaticImageData } from "next/image";
+
+export interface ProjectDataItem {
+  title: string;
+  description: string;
+  tags: readonly string[];
+  imageUrl: StaticImageData | null;
+  url: string;
+}
+
+export const projectsData: readonly ProjectDataItem[] = [
+  {
+    title: "Celloplast.ae",
+    description:
+      "Corporate and product catalog website for Celloplast General Trading LLC in Dubai & Ajman, showcasing injection, blow, and PET plastic manufacturing solutions.",
+    tags: ["Next.js", "Manufacturing", "B2B Catalog", "UAE"],
+    imageUrl: celloplastImg,
+    url: "https://celloplast.ae",
+  },
+  {
+    title: "mobilexphone.com",
+    description:
+      "US-based electronics buyback and trade-in platform (Detroit/Dearborn) with instant device valuation quotes, free FedEx/UPS shipping, and direct digital payouts.",
+    tags: ["Next.js", "TypeScript", "Trade-In", "FinTech"],
+    imageUrl: mobilexphoneImg,
+    url: "https://beta.mobilexphone.com",
+  },
+  {
+    title: "Tibro.in",
+    description:
+      "Curated international trade fair tours, luxury holidays, executive corporate travel, and knowledge journey platform for Indian travellers across 150+ countries.",
+    tags: ["Travel Tech", "UI/UX", "Corporate Tours", "Web Platform"],
+    imageUrl: tibroImg,
+    url: "https://tibro.in",
+  },
   {
     title: "SellPhoneCash.com",
     description:
@@ -97,14 +133,6 @@ export const projectsData = [
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Trade-In", "Automation"],
     imageUrl: sellyourphone24Img,
     url: "https://sellyourphone24.com",
-  },
-  {
-    title: "Tibro.in",
-    description:
-      "Curated international trade fair tours, luxury holidays, executive corporate travel, and knowledge journey platform for Indian travellers across 150+ countries.",
-    tags: ["Travel Tech", "UI/UX", "Corporate Tours", "Web Platform"],
-    imageUrl: tibroImg,
-    url: "https://tibro.in",
   },
   {
     title: "IPVS 2026",
@@ -178,7 +206,7 @@ export const projectsData = [
     imageUrl: vitalvaultsImg,
     url: "https://www.figma.com/proto/iNqswsNOi8lWVztcOgkCFT/Untitled?node-id=1-3&t=zcG2J3LzDZZSonjL-1",
   },
-] as const;
+];
 
 export const digitalMarketingData = [
   {

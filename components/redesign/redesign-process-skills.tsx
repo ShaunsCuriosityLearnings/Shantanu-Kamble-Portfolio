@@ -53,7 +53,8 @@ export default function RedesignProcessSkills({
   ];
 
   return (
-    <section className="w-full px-[4%] sm:px-[5%] py-8 border-t border-zinc-900">
+    <section className="w-full py-12 lg:py-16 border-b border-zinc-900">
+      <div className="max-w-[1480px] mx-auto px-4 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         
         {/* ================= COLUMN 1: EDUCATION & SKILLS ================= */}
@@ -72,28 +73,28 @@ export default function RedesignProcessSkills({
           <div className="space-y-4">
             <div className="border-b border-zinc-800/80 pb-3">
               <div className="flex justify-between items-baseline gap-2">
-                <h4 className="text-xs font-bold text-white">
+                <h4 className="text-sm font-bold text-white">
                   Full Stack & System Architecture
                 </h4>
-                <span className="text-[11px] text-red-500 font-mono font-bold">
+                <span className="text-xs text-red-400 font-mono font-bold">
                   2022-24
                 </span>
               </div>
-              <p className="text-[11px] text-zinc-400 mt-0.5 leading-relaxed">
+              <p className="text-xs text-zinc-300 mt-1 leading-relaxed">
                 Modern Web Technologies, Next.js, MERN Stack, Scalable APIs & Cloud
               </p>
             </div>
 
             <div className="border-b border-zinc-800/80 pb-3">
               <div className="flex justify-between items-baseline gap-2">
-                <h4 className="text-xs font-bold text-white">
+                <h4 className="text-sm font-bold text-white">
                   AI Automations & Performance Marketing
                 </h4>
-                <span className="text-[11px] text-red-500 font-mono font-bold">
+                <span className="text-xs text-red-400 font-mono font-bold">
                   2024-26
                 </span>
               </div>
-              <p className="text-[11px] text-zinc-400 mt-0.5 leading-relaxed">
+              <p className="text-xs text-zinc-300 mt-1 leading-relaxed">
                 Conversational AI Agents, Meta & Google Ads, WhatsApp Automation Systems
               </p>
             </div>
@@ -123,10 +124,10 @@ export default function RedesignProcessSkills({
                 </div>
 
                 <div className="pt-0.5">
-                  <h4 className="text-xs font-bold text-white group-hover:text-red-400 transition-colors">
+                  <h4 className="text-sm font-bold text-white group-hover:text-red-400 transition-colors">
                     {step.title}
                   </h4>
-                  <p className="text-[11px] text-zinc-400 mt-0.5 leading-relaxed">
+                  <p className="text-xs text-zinc-300 mt-0.5 leading-relaxed">
                     {step.desc}
                   </p>
                 </div>
@@ -137,9 +138,7 @@ export default function RedesignProcessSkills({
 
         {/* ================= COLUMN 3: TEXTURED QUOTE BOX ================= */}
         <div className="lg:col-span-4 flex flex-col">
-          <div className="relative w-full h-full min-h-[320px] rounded-2xl p-6 sm:p-8 flex flex-col justify-between overflow-hidden border border-red-500/20 bg-gradient-to-br from-[#38070e] via-[#1a0508] to-[#0d0305] shadow-[0_10px_40px_rgba(185,28,28,0.15)]">
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(225,29,72,0.25),transparent_60%)] pointer-events-none" />
-
+          <div className="relative w-full h-full min-h-[320px] rounded-2xl p-6 sm:p-8 flex flex-col justify-between overflow-hidden border border-zinc-800 bg-[#111114]">
             <div className="relative z-10 text-red-500 font-serif text-5xl font-bold leading-none select-none">
               “
             </div>
@@ -154,23 +153,21 @@ export default function RedesignProcessSkills({
               </p>
             </div>
 
-            <div className="relative z-10 space-y-3 pt-3 border-t border-red-500/20">
+            <div className="relative z-10 space-y-2 pt-4 border-t border-zinc-800">
               <p
                 className={`${scriptFontClass} text-2xl sm:text-3xl text-red-400 tracking-wide`}
               >
                 Shantanu Kamble
               </p>
 
-              <div>
-                <p className="text-[10px] tracking-widest uppercase font-bold text-white/90">
-                  LET'S CREATE SOMETHING GREAT TOGETHER.
-                </p>
-                <span className="text-red-500 font-bold text-base">+</span>
-              </div>
+              <p className="text-xs tracking-wider uppercase font-semibold text-zinc-400">
+                Available for engineering &amp; growth partnerships.
+              </p>
             </div>
           </div>
         </div>
 
+      </div>
       </div>
     </section>
   );
